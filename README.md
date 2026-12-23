@@ -162,29 +162,7 @@ I worked across the whole lifecycle, from the first discovery meetings with the 
 
 ## Lessons learned
 
-Draft to review: keep only what is true for you and add one concrete example to each point.
-
-1. **Deployment is a first-class requirement.** A design that looks right in the abstract may not survive the real infrastructure. `[TO COMPLETE: your example]`
-2. **Rust changes how you design.** Ownership and borrowing force you to decide who owns each piece of data up front, something Java/Spring often hides behind the DI container and the garbage collector. `[TO COMPLETE: one case where the compiler exposed a design problem]`
-3. **A real client changes requirements, and that is normal.** Minutes, traceability and a change log turn those changes into explicit decisions instead of surprises. `[TO COMPLETE]`
-4. **Integrating an external tool into an interactive flow demands care with time and failure.** Running the slicer live means thinking about timeouts, temporary files and useful error messages. `[TO COMPLETE]`
-5. `[TO COMPLETE: a fifth lesson of your own, or delete this item]`
-
-## Screenshots
-
-`[TO COMPLETE: 3–5 images in docs/img/ — public form, estimate, ticket view, agenda. No real personal or laboratory data. Optional: a short GIF of the end-to-end flow.]`
-
-## Team
-
-Group **Ownership Issues**, Programming Workshop I, FIUBA.
-
-- Joaquin Osorio — [@Joaquin5362656](https://github.com/Joaquin5362656)
-- Mauro Rizzi — [@Mauro-Rizzi](https://github.com/Mauro-Rizzi)
-- Carlos Medrano — [@carlosmedd](https://github.com/carlosmedd)
-- Santiago Alabes — [@salabes](https://github.com/salabes)
-
-## Code access and license
-
-The source code is not public: the original repository belongs to the course and the system was built for a client.
-
-The documentation in this repository is released under license CC BY 4.0.
+1. **Deployment is a first-class requirement.** A design that looks right in the abstract may not survive the real infrastructure.
+2. **Rust changes how you design.** Ownership and borrowing force you to decide who owns each piece of data up front, something Java/Spring often hides behind the DI container and the garbage collector.
+3. **A real client changes requirements, and that is normal.** Minutes, traceability and a change log turn those changes into explicit decisions instead of surprises.
+4. **Integrating an external tool into an interactive flow demands care with time and failure.** Running the slicer live means thinking about timeouts, temporary files and useful error messages.
