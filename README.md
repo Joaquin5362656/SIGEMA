@@ -74,7 +74,7 @@ flowchart LR
 
 Splitting the public and internal portals keeps the internet-facing surface minimal and the operator tools inside the university network.
 
-This is a simplified view. [`docs/architecture/c4.md`](docs/architecture/c4.md) has the full C4 context and container diagrams and the request-submission flow; [`docs/architecture/data-model.md`](docs/architecture/data-model.md) has the ER model and its design notes.
+This is a simplified view. [`docs/architecture/C4.md`](docs/architecture/C4.md) has the full C4 context and container diagrams and the request-submission flow; [`docs/architecture/data-model.md`](docs/architecture/data-model.md) has the ER model and its design notes.
 
 ## Quality attributes
 
@@ -93,7 +93,7 @@ Every significant decision is recorded as an ADR (context, alternatives, decisio
 | ADR | Decision | Main driver |
 |---|---|---|
 | [0001](docs/adr/0001-rest-api-instead-of-custom-protocol.md) | From a **custom TCP protocol** to a **REST/JSON API over HTTP** | Colloquium requirements for deploying on the university's infrastructure (SSTIC): HTTP/REST behind a reverse proxy |
-| [0002](docs/adr/0002-synchronous-backend.md) | **Synchronous backend** on a pool of worker threads; async only in the web portals | `[TO COMPLETE: the course rule or reason that triggered the change]` |
+| [0002](docs/adr/0002-synchronous-backend.md) | **Synchronous backend** on a pool of worker threads; async only in the web portals | Course focus on explicit concurrency, plus blocking database and slicer operations; bounded worker pool makes resource use explicit |
 | [0003](docs/adr/0003-postgresql.md) | From **embedded SQLite** to **external PostgreSQL** | Same requirements: persistence in PostgreSQL on the institutional infrastructure |
 | [0004](docs/adr/0004-live-slicing.md) | **PrusaSlicer via CLI**, executed live when the request is submitted | Client request: let the requester fix problems immediately; reference target of about 15 seconds |
 | [0005](docs/adr/0005-google-sso-for-operators.md) | From **in-house username/password** to **Google SSO** for operators | University requirements: Google SSO on the institutional domain and no self-managed credentials |
@@ -110,7 +110,7 @@ Three steps in two months, each one forced by a concrete constraint:
 
 Two Rust details that shaped the design. First, `rusqlite::Connection` is `Send` but not `Sync`, so the compiler made sharing one connection across threads impossible and the per-worker ownership model followed from it. Second, every request handler runs inside `catch_unwind`: a panic is logged and answered with a 500 instead of killing a worker. For readers coming from Java/Spring: a fixed thread pool like Tomcat's, a connection pool like HikariCP, and an exception boundary at the controller level, with the borrow checker enforcing the sharing rules at compile time.
 
-**The most instructive one is ADR-0001.** We started with a custom protocol over TCP. Once the colloquium requirements for the institutional deployment were set (2 December 2026), we migrated to REST/JSON over HTTP, together with the move from SQLite to PostgreSQL, in about ten days and after the main delivery. The cost was rebuilding the communication layer; the benefit was a service that can be deployed, monitored and operated with the university's standard tooling. `[TO COMPLETE: what was reused from the original design]`
+**The most instructive one is ADR-0001.** We started with a custom protocol over TCP. Once the colloquium requirements for the institutional deployment were set (2 December 2026), we migrated to REST/JSON over HTTP, together with the move from SQLite to PostgreSQL, in about ten days and after the main delivery. The cost was rebuilding the communication layer; the benefit was a service that can be deployed, monitored and operated with the university's standard tooling.
 
 ## Technology stack
 
