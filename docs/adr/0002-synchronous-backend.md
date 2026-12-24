@@ -8,7 +8,7 @@
  
 The backend was first written as an async service (Tokio, `sqlx`, SQLite). Its work is mostly blocking by nature: database access and PrusaSlicer running as an external process. The web portals (`sigema-public`, `sigema-internal`) are Tokio/Axum/Leptos applications that call the backend through a client.
  
-`[TO COMPLETE: the course rule or reason that motivated the change]`
+The proposal emphasized the concurrency primitives covered by the course—threads, channels and sockets—rather than an asynchronous backend runtime. The implementation also had a practical constraint: database access and launching PrusaSlicer are blocking operations. An async backend would still need to isolate those calls and bound their concurrency. The team therefore chose a fixed worker pool to keep admission and resource use explicit, while leaving async I/O at the web-portal boundary. The project records this as an architectural rationale; it does not record a separate course rule prohibiting async.
  
 The PostgreSQL client (`postgres` crate) exposes a blocking API while running Tokio internally. The project proposal flagged this as a risk to confirm with the course staff.
  
