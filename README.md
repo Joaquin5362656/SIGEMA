@@ -2,6 +2,7 @@
 
 **A web system, written end to end in Rust, that manages and schedules 3D-printing jobs for a real university laboratory.**
 
+**Read this README in:** [Español](README.es.md).
 
 > This repository is a **case study**: architecture, design decisions, engineering process and lessons learned. It contains **no source code and no client data**.
 
@@ -17,6 +18,13 @@
 | **Size** | 7 crates, 39 REST endpoints, 211 automated tests (as of December 2026) |
 | **Process** | Incremental delivery, 30 documented scope changes, requirements traceability matrix, risk register, CI on every change |
 | **Status** | Academic delivery and defense on 2026-11-30; institutional-adaptation release (v1.1.0) on 2026-12-11. Prepared for deployment on the university's infrastructure; validation in its test environment is pending |
+
+## Project timeline
+
+- **September–October 2026 — Discovery and proposal.** The team started the project, met with the LMA to understand its workflow, and turned the findings into a proposal, initial scope and acceptance criteria.
+- **October 2026 — First functional increment (R1 / MVP).** Delivered the public request form, model-file validation, initial slicing estimates and the ticket model.
+- **November 2026 — Iterative delivery and academic handoff.** Successive releases added the operator workflow, ticket states, email notifications, printer scheduling, search, history and statistics. The team reviewed increments with the client and teaching staff; the final academic delivery and defense took place on 2026-11-30.
+- **December 2026 — FIUBA infrastructure adaptation (R5).** After the academic handoff, the team adapted persistence and communication to PostgreSQL and REST, and completed container, SMTP, SSO, privacy and operational-documentation work. Version 1.1.0 was delivered on 2026-12-11; validation in SSTIC's test environment remained pending.
 
 ## Problem
 
@@ -44,6 +52,32 @@ Main features:
 - Automatic email notifications at key milestones.
 - Operator authentication with Google SSO restricted to the institutional domain, plus an audit trail.
 - Unique ticket identifiers and full change history.
+
+## Screenshots
+
+All screenshots use fictitious demonstration data.
+
+### Public request flow
+
+The requester provides contact and purpose information, then configures each model file independently.
+
+![Public request form with requester and print-purpose fields](img/public-request-form.png)
+
+![Per-file material, infill and copy configuration](img/public-request-file-configuration.png)
+
+### Operator workflow
+
+The internal portal brings ticket status, requester information, print-file data and operator records together.
+
+![Operator view of a ticket and its current workflow state](img/operator-ticket-overview.png)
+
+![Print-file details and operator-record fields](img/operator-ticket-print-details.png)
+
+### Scheduling and authentication
+
+![Selecting a print slot in the printer's weekly agenda](img/printer-agenda-slot-selection.png)
+
+![Google SSO sign-in for the operator portal](img/google-sso-login.png)
 
 ## Architecture
 
